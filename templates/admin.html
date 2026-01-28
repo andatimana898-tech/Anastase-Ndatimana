@@ -1,0 +1,20 @@
+{% for order in orders %}
+<h2>Order #{{ order.id }} - {{ order.created_at }}</h2>
+<p><b>Name:</b> {{ order.name }} | <b>Phone:</b> {{ order.phone }} | <b>Address:</b> {{ order.address }}</p>
+
+<table border="1">
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+    </tr>
+    {% for item in order.products %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>${{ item.price }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p><b>Total:</b> ${{ order.total }}</p>
+<hr>
+{% endfor %}

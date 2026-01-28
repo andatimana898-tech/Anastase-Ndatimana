@@ -1,0 +1,7 @@
+<h1>Store</h1>
+{% for p in products %}
+  <p>{{ p.name }} - ${{ p.price }}
+     <a href="/add/{{ p.id }}">Add to cart</a>
+  </p>
+{% endfor %}
+<a href="/cart">Go to cart</a>
